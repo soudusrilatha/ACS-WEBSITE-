@@ -125,7 +125,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-28 px-6 bg-black text-white">
+    <section className="pt-20 pb-20 px-6 bg-neutral-100 text-black">
 
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
 
@@ -135,12 +135,12 @@ export default function Contact() {
             Let’s Build Something <span className="text-blue-500">Great</span>
           </h2>
 
-          <p className="mt-6 text-gray-400">
+          <p className="mt-6 text-gray-600">
             We’d love to hear about your project. Reach out and let’s create
             scalable, future-ready solutions together.
           </p>
 
-          <div className="mt-8 space-y-4 text-gray-300">
+          <div className="mt-8 space-y-4 text-gray-700">
             <p>📞 +91 6309606839</p>
             <p>📧 hrconsultant@avniya.in</p>
           </div>
@@ -149,7 +149,7 @@ export default function Contact() {
         {/* FORM */}
         <form
           onSubmit={handleSubmit}
-          className="bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-md space-y-6"
+          className="bg-white p-8 rounded-2xl border border-gray-200 shadow-md space-y-6"
         >
 
           <input
@@ -159,7 +159,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Your Name"
             required
-            className="w-full p-3 rounded-lg bg-black/40 border border-white/10 
+            className="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-500
                        focus:border-blue-500 focus:outline-none"
           />
 
@@ -170,7 +170,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Phone Number"
             required
-            className="w-full p-3 rounded-lg bg-black/40 border border:white/10 
+            className="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-500
                        focus:border-blue-500 focus:outline-none"
           />
 
@@ -181,7 +181,7 @@ export default function Contact() {
             onChange={handleChange}
             placeholder="Email Address"
             required
-            className="w-full p-3 rounded-lg bg-black/40 border border-white/10 
+            className="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-500
                        focus:border-blue-500 focus:outline-none"
           />
 
@@ -192,7 +192,7 @@ export default function Contact() {
             placeholder="Your Message"
             rows={4}
             required
-            className="w-full p-3 rounded-lg bg-black/40 border border-white/10 
+            className="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-500
                        focus:border-blue-500 focus:outline-none"
           />
 

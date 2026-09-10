@@ -90,7 +90,7 @@ export default function Services() {
               <Link key={i} href={`/services/${service.slug}`}>
                 
                 <motion.div
-                  className="relative p-6 rounded-2xl bg-neutral-100 border border-white/10 shadow-2xl
+                  className="relative p-6 rounded-2xl bg-white border border-gray-100 shadow-lg hover:shadow-2xl
                              hover:border-blue-500/50 transition cursor-pointer group "
                   whileHover={{ y: -8 }}
                 >
@@ -100,17 +100,17 @@ export default function Services() {
 
                   {/* ICON */}
                   <div className="relative mb-4 inline-flex p-3 rounded-xl 
-                                  bg-black group-hover:bg-black  transition">
-                    <Icon className="w-6 h-6 text-blue-400" />
+                                  bg-blue-50 group-hover:bg-blue-600 transition duration-300">
+                    <Icon className="w-6 h-6 text-blue-600 group-hover:text-white transition duration-300" />
                   </div>
 
                   {/* TITLE */}
-                  <h3 className="relative text-xl text-black font-semibold mb-2">
+                  <h3 className="relative text-xl text-gray-900 font-semibold mb-2 group-hover:text-blue-600 transition">
                     {service.title}
                   </h3>
 
                   {/* DESC */}
-                  <p className="relative text-gray-700 text-sm leading-relaxed">
+                  <p className="relative text-gray-600 text-sm leading-relaxed">
                     {service.desc}
                   </p>
                 </motion.div>

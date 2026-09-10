@@ -197,6 +197,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   Code,
   Smartphone,
@@ -229,10 +230,16 @@ const navItems = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "auto";
   }, [open]);
+
+  const isActiveLink = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   // ✅ HARD REFRESH FUNCTION
   const refreshHome = () => {
@@ -269,19 +276,28 @@ export default function Navbar() {
           <nav className="hidden md:flex gap-8 text-gray-700 font-medium text-base items-center">
 
             {/* HOME (REFRESH) */}
-            <button onClick={refreshHome} className="hover:text-blue-600 transition">
+            <button
+              onClick={refreshHome}
+              className={`transition ${isActiveLink("/") ? "text-blue-600" : "hover:text-blue-600"}`}
+            >
               Home
             </button>
 
-            <Link href="/about" className="hover:text-blue-600 transition">
+            <Link
+              href="/about"
+              className={`transition ${isActiveLink("/about") ? "text-blue-600" : "hover:text-blue-600"}`}
+            >
               About
             </Link>
 
             {/* SERVICES */}
             <div className="relative group">
-              <span className="cursor-pointer hover:text-blue-600 transition">
+              <Link
+                href="/services"
+                className={`cursor-pointer transition ${isActiveLink("/services") ? "text-blue-600" : "hover:text-blue-600"}`}
+              >
                 Services
-              </span>
+              </Link>
 
               <div className="absolute top-full left-0 w-full h-4"></div>
 
@@ -313,7 +329,11 @@ export default function Navbar() {
             </div>
 
             {navItems.map((item) => (
-              <Link key={item.name} href={item.href} className="hover:text-blue-600 transition">
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`transition ${isActiveLink(item.href) ? "text-blue-600" : "hover:text-blue-600"}`}
+              >
                 {item.name}
               </Link>
             ))}
@@ -340,15 +360,26 @@ export default function Navbar() {
       >
 
         {/* HOME REFRESH */}
-        <button onClick={refreshHome}>Home</button>
+        <button
+          onClick={refreshHome}
+          className={`${isActiveLink("/") ? "text-blue-500" : "text-white"}`}
+        >
+          Home
+        </button>
 
-        <Link href="/about" onClick={() => setOpen(false)}>About</Link>
+        <Link
+          href="/about"
+          onClick={() => setOpen(false)}
+          className={isActiveLink("/about") ? "text-blue-500" : "text-white"}
+        >
+          About
+        </Link>
 
         {/* SERVICES */}
         <div className="text-center">
           <button
             onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-            className="text-xl"
+            className={`text-xl ${isActiveLink("/services") ? "text-blue-500" : "text-white"}`}
           >
             Services ▾
           </button>
@@ -375,7 +406,12 @@ export default function Navbar() {
         </div>
 
         {navItems.map((item) => (
-          <Link key={item.name} href={item.href} onClick={() => setOpen(false)}>
+          <Link
+            key={item.name}
+            href={item.href}
+            onClick={() => setOpen(false)}
+            className={isActiveLink(item.href) ? "text-blue-500" : "text-white"}
+          >
             {item.name}
           </Link>
         ))}
