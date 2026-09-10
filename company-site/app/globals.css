@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+.input-theme {
+  @apply w-full p-3 rounded-lg border border-gray-300 
+         bg-white/70 backdrop-blur-sm
+         focus:border-blue-500 focus:ring-2 focus:ring-blue-200 
+         outline-none transition;
+}
+
+
+
+
+/* /////////// */
+
+.shimmer-text::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 150%;
+  }
+}
+
+
+/* ////////////////////// */
+
